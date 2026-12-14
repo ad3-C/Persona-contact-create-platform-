@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Serenity • Persona Contact Acquisition System</title>
+<meta name="description" content="Complete contact acquisition system for real estate investor personas. Lead generation, outreach templates, CRM tracking, and campaign management.">
+<meta name="theme-color" content="#d4af37">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Georgia',serif;background:#0a0a0a;color:#fff;overflow-x:hidden;line-height:1.6}
+
+.hero{position:relative;min-height:80vh;background:linear-gradient(180deg,#1a2a4a 0%,#4a6fa5 30%,#c9a961 70%,#d4af37 100%);overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:60px 20px}
+.clouds{position:absolute;top:0;left:0;width:100%;height:100%;background-image:radial-gradient(ellipse 200px 80px at 20% 30%,rgba(255,255,255,0.3),transparent),radial-gradient(ellipse 300px 100px at 60% 20%,rgba(255,255,255,0.25),transparent);animation:cloudMove 60s linear infinite}
+@keyframes cloudMove{from{transform:translateX(0)}to{transform:translateX(-200px)}}
+.sun{position:absolute;top:10%;left:50%;transform:translateX(-50%);width:150px;height:150px;background:radial-gradient(circle,#fff8dc 0%,#ffd700 40%,#d4af37 70%,transparent 100%);border-radius:50%;box-shadow:0 0 100px rgba(255,215,0,0.6);animation:sunGlow 4s ease-in-out infinite}
+@keyframes sunGlow{0%,100%{box-shadow:0 0 100px rgba(255,215,0,0.6)}50%{box-shadow:0 0 150px rgba(255,215,0,0.8)}}
+.hero-content{position:relative;z-index:10;text-align:center;animation:heroFade 2s ease-out}
+@keyframes heroFade{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.hero-brand{font-size:12px;letter-spacing:10px;color:#d4af37;text-transform:uppercase;margin-bottom:20px}
+.hero-title{font-size:clamp(36px,6vw,80px);font-weight:200;letter-spacing:3px;line-height:1.1;margin-bottom:25px;background:linear-gradient(180deg,#fff 0%,#f4e5b0 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-subtitle{font-size:clamp(14px,2vw,18px);font-style:italic;letter-spacing:2px;opacity:0.95;max-width:750px;margin:0 auto 30px;line-height:1.7}
+.hero-badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.hero-badge{padding:8px 18px;background:rgba(0,0,0,0.3);border:1px solid rgba(212,175,55,0.5);border-radius:25px;font-size:10px;letter-spacing:2px;color:#f4e5b0;backdrop-filter:blur(10px)}
+
+.main-nav{position:sticky;top:0;z-index:100;background:rgba(10,10,10,0.95);backdrop-filter:blur(20px);padding:12px 30px;border-bottom:1px solid rgba(212,175,55,0.2);overflow-x:auto}
+.nav-tabs{display:flex;gap:8px;min-width:max-content}
+.nav-tab{padding:9px 16px;background:transparent;color:#f4e5b0;border-radius:25px;cursor:pointer;transition:all 0.3s;font-size:0.8rem;font-weight:500;border:1px solid rgba(212,175,55,0.2);white-space:nowrap;font-family:inherit}
+.nav-tab:hover{background:rgba(212,175,55,0.1);border-color:#d4af37}
+.nav-tab.active{background:#d4af37;color:#0a0a0a;font-weight:600}
+
+.section{padding:80px 30px;position:relative}
+.section-header{text-align:center;margin-bottom:50px}
+.section-label{font-size:11px;letter-spacing:8px;color:#d4af37;text-transform:uppercase;margin-bottom:12px}
+.section-title{font-size:clamp(28px,4vw,48px);font-weight:200;letter-spacing:2px;background:linear-gradient(180deg,#fff 0%,#d4af37 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:15px}
+.section-subtitle{font-size:15px;font-style:italic;opacity:0.7;max-width:700px;margin:0 auto;line-height:1.7}
+
+.tab-content{display:none;animation:fadeIn 0.5s}
+.tab-content.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* Persona Cards */
+.persona-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:22px;max-width:1400px;margin:0 auto}
+.persona-card{background:rgba(255,255,255,0.02);border:1px solid rgba(212,175,55,0.2);border-radius:18px;padding:28px;transition:all 0.4s;position:relative;overflow:hidden}
+.persona-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#d4af37,#f4e5b0)}
+.persona-card:hover{border-color:#d4af37;transform:translateY(-5px);box-shadow:0 20px 50px rgba(212,175,55,0.15)}
+.persona-header{display:flex;align-items:center;gap:15px;margin-bottom:18px;padding-bottom:15px;border-bottom:1px solid rgba(212,175,55,0.15)}
+.persona-icon{font-size:44px}
+.persona-title h3{font-size:19px;font-weight:300;color:#d4af37;letter-spacing:1px;margin-bottom:4px}
+.persona-title p{font-size:10px;letter-spacing:2px;text-transform:uppercase;opacity:0.7}
+.persona-section{margin-bottom:15px}
+.persona-section h4{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#d4af37;margin-bottom:8px;font-weight:600;display:flex;align-items:center;gap:8px}
+.persona-section h4::before{content:'';width:18px;height:1px;background:#d4af37}
+.source-list{list-style:none;display:flex;flex-direction:column;gap:5px}
+.source-list li{padding:7px 10px;background:rgba(0,0,0,0.3);border:1px solid rgba(212,175,55,0.1);border-radius:7px;font-size:11px;line-height:1.5;display:flex;align-items:center;gap:7px}
+.source-list li::before{content:'◆';color:#d4af37;font-size:7px}
+.source-list li strong{color:#f4e5b0}
+.strategy-box{padding:12px;background:rgba(212,175,55,0.05);border:1px solid rgba(212,175,55,0.2);border-radius:8px;font-size:11px;line-height:1.7}
+.strategy-box strong{color:#d4af37}
+.kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.kpi-item{text-align:center;padding:8px;background:rgba(0,0,0,0.3);border-radius:7px;border:1px solid rgba(212,175,55,0.1)}
+.kpi-value{font-size:16px;font-weight:300;color:#d4af37;letter-spacing:1px}
+.kpi-label{font-size:8px;letter-spacing:2px;text-transform:uppercase;opacity:0.7;margin-top:2px}
+
+/* Sources Directory */
+.sources-container{max-width:1400px;margin:0 auto}
+.source-category{margin-bottom:35px}
+.source-category-header{display:flex;align-items:center;gap:12px;margin-bottom:15px;padding-bottom:10px;border-bottom:1px solid rgba(212,175,55,0.2)}
+.source-category-icon{font-size:28px}
+.source-category-title{font-size:20px;font-weight:300;color:#d4af37;letter-spacing:1px}
+.source-category-count{margin-left:auto;padding:3px 10px;background:rgba(212,175,55,0.1);border:1px solid rgba(212,175,55,0.3);border-radius:15px;font-size:9px;letter-spacing:2px;color:#f4e5b0}
+.source-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}
+.source-item{padding:15px;background:rgba(255,255,255,0.02);border:1px solid rgba(212,175,55,0.15);border-radius:10px;transition:all 0.3s;cursor:pointer}
+.source-item:hover{border-color:#d4af37;background:rgba(212,175,55,0.03);transform:translateY(-2px)}
+.source-item-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.source-item-name{font-size:13px;font-weight:600;color:#f4e5b0}
+.source-item-platform{font-size:8px;letter-spacing:2px;text-transform:uppercase;padding:2px 7px;background:rgba(212,175,55,0.15);color:#d4af37;border-radius:10px}
+.source-item-desc{font-size:11px;opacity:0.8;line-height:1.5;margin-bottom:8px;font-style:italic}
+.source-item-meta{display:flex;justify-content:space-between;font-size:9px;opacity:0.7;padding-top:8px;border-top:1px solid rgba(212,175,55,0.1)}
+.source-item-link{color:#d4af37;text-decoration:none;font-size:10px;letter-spacing:1px;font-weight:600}
+
+/* Templates */
+.templates-container{max-width:1200px;margin:0 auto}
+.template-tabs{display:flex;gap:7px;margin-bottom:22px;flex-wrap:wrap;justify-content:center}
+.template-tab{padding:7px 15px;background:rgba(255,255,255,0.02);border:1px solid rgba(212,175,55,0.2);border-radius:20px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#f4e5b0;cursor:pointer;transition:all 0.3s;font-family:inherit}
+.template-tab:hover{border-color:#d4af37}
+.template-tab.active{background:#d4af37;color:#0a0a0a;font-weight:600}
+.template-content{display:none}
+.template-content.active{display:block}
+.template-card{background:rgba(255,255,255,0.02);border:1px solid rgba(212,175,55,0.2);border-radius:12px;padding:22px;margin-bottom:18px;position:relative}
+.template-card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px}
+.template-card-title{font-size:16px;font-weight:300;color:#d4af37;letter-spacing:1px}
+.template-card-badge{padding:3px 10px;background:rgba(40,167,69,0.15);color:#28a745;border:1px solid rgba(40,167,69,0.3);border-radius:15px;font-size:9px;letter-spacing:2px;text-transform:uppercase;font-weight:600}
+.template-body{background:rgba(0,0,0,0.4);border:1px solid rgba(212,175,55,0.15);border-radius:8px;padding:18px;font-size:12px;line-height:1.8;color:#f4e5b0;white-space:pre-wrap;font-family:'Courier New',monospace;margin-bottom:12px;max-height:320px;overflow-y:auto}
+.template-actions{display:flex;gap:8px;flex-wrap:wrap}
+.template-btn{padding:8px 15px;background:transparent;border:1px solid rgba(212,175,55,0.4);color:#d4af37;font-size:9px;letter-spacing:2px;text-transform:uppercase;border-radius:15px;cursor:pointer;transition:all 0.3s;font-family:inherit;font-weight:600}
+.template-btn:hover{background:#d4af37;color:#0a0a0a}
+.template-btn.primary{background:#d4af37;color:#0a0a0a}
+.template-btn.whatsapp{background:#25D366;color:#fff;border-color:#25D366}
+.template-btn.email{background:#4facfe;color:#fff;border-color:#4facfe}
+
+/* CRM */
+.crm-container{max-width:1400px;margin:0 auto}
+.crm-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:25px}
+.crm-stat{background:rgba(212,175,55,0.05);border:1px solid rgba(212,175,55,0.2);border-radius:10px;padding:18px;text-align:center}
+.crm-stat-value{font-size:28px;font-weight:200;color:#d4af37;letter-spacing:2px;margin-bottom:4px}
+.crm-stat-label{font-size:9px;letter-spacing:3px;text-transform:uppercase;opacity:0.7}
+.crm-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;justify-content:center}
+.action-btn{padding:9px 16px;background:transparent;border:1px solid rgba(212,175,55,0.4);color:#d4af37;font-size:10px;letter-spacing:2px;text-transform:uppercase;border-radius:20px;cursor:pointer;transition:all 0.3s;font-family:inherit;font-weight:600}
+.action-btn:hover{background:#d4af37;color:#0a0a0a}
+.action-btn.primary{background:#d4af37;color:#0a0a0a}
+.action-btn.danger{border-color:rgba(220,53,69,0.4);color:#ff6b6b}
+.action-btn.danger:hover{background:#dc3545;color:#fff}
+.action-btn.small{padding:5px 10px;font-size:8px}
+
+.crm-form{background:rgba(255,255,255,0.02);border:1px solid rgba(212,175,55,0.2);border-radius:12px;padding:25px;margin-bottom:25px;display:none}
+.crm-form.active{display:block}
+.crm-form h3{color:#d4af37;font-size:16px;font-weight:300;letter-spacing:2px;margin-bottom:18px;text-transform:uppercase}
+.crm-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+@media(max-width:768px){.crm-grid{grid-template-columns:1fr}}
+.crm-input-group{display:flex;flex-direction:column;gap:5px}
+.crm-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#d4af37;font-weight:600}
+.crm-input,.crm-select,.crm-textarea{width:100%;padding:10px 14px;background:rgba(0,0,0,0.4);border:1px solid rgba(212,175,55,0.2);border-radius:7px;color:#fff;font-size:13px;font-family:inherit;transition:all 0.3s}
+.crm-input:focus,.crm-select:focus,.crm-textarea:focus{outline:none;border-color:#d4af37}
+.crm-input::placeholder{color:rgba(255,255,255,0.3)}
+.crm-textarea{min-height:70px;resize:vertical}
+.crm-select option{background:#1a1a1a}
+.crm-submit{padding:12px;background:linear-gradient(135deg,#d4af37,#b8941f);color:#0a0a0a;border:none;border-radius:7px;font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:600;cursor:pointer;transition:all 0.3s;font-family:inherit;margin-top:8px;width:100%}
+.crm-submit:hover{background:linear-gradient(135deg,#f4e5b0,#d4af37)}
+
+.crm-table{width:100%;background:rgba(255,255,255,0.02);border:1px solid rgba(212,175,55,0.2);border-radius:10px;overflow:hidden}
+.crm-row{display:grid;grid-template-columns:80px 1fr 110px 110px 110px 90px;gap:8px;padding:12px;border-bottom:1px solid rgba(212,175,55,0.1);align-items:center;font-size:11px}
+.crm-row.header{background:rgba(212,175,55,0.1);font-weight:600;letter-spacing:1px;text-transform:uppercase;font-size:9px;color:#d4af37}
+.crm-row:not(.header):hover{background:rgba(212,175,55,0.03)}
+.crm-id{color:#d4af37;font-weight:600;letter-spacing:1px}
+.crm-status{padding:3px 7px;border-radius:10px;font-size:8px;letter-spacing:1px;text-transform:uppercase;font-weight:600;text-align:center}
+.status-new{background:rgba(79,172,254,0.15);color:#4facfe;border:1px solid rgba(79,172,254,0.3)}
+.status-contacted{background:rgba(255,193,7,0.15);color:#ffc107;border:1px solid rgba(255,193,7,0.3)}
+.status-interested{background:rgba(212,175,55,0.15);color:#d4af37;border:1px solid rgba(212,175,55,0.3)}
+.status-meeting{background:rgba(156,39,176,0.15);color:#ce93d8;border:1px solid rgba(156,39,176,0.3)}
+.status-closed{background:rgba(40,167,69,0.15);color:#28a745;border:1px solid rgba(40,167,69,0.3)}
+.status-lost{background:rgba(220,53,69,0.15);color:#ff6b6b;border:1px solid rgba(220,53,69,0.3)}
+.crm-empty{text-align:center;padding:50px 20px;color:rgba(255,255,255,0.5);font-style:italic}
+@media(max-width:768px){.crm-row{grid-template-columns:1fr;gap:4px}.crm-row.header{display:none}}
+
+/* Campaign */
+.campaign-container{max-width:1100px;margin:0 auto}
+.campaign-timeline{position:relative;padding-left:35px}
+.campaign-timeline::before{content:'';position:absolute;left:13px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,#d4af37,transparent)}
+.campaign-item{position:relative;margin-bottom:25px;padding:18px;background:rgba(255,255,255,0.02);border:1px solid rgba(212,175,55,0.2);border-radius:10px;transition:all 0.3s}
+.campaign-item:hover{border-color:#d4af37;background:rgba(212,175,55,0.03)}
+.campaign-item::before{content:'';position:absolute;left:-29px;top:22px;width:12px;height:12px;border-radius:50%;background:#d4af37;border:3px solid #0a0a0a;box-shadow:0 0 0 2px #d4af37}
+.campaign-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px}
+.campaign-title{font-size:16px;font-weight:300;color:#d4af37;letter-spacing:1px}
+.campaign-date{font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:3px 9px;background:rgba(212,175,55,0.1);border:1px solid rgba(212,175,55,0.3);border-radius:15px;color:#f4e5b0}
+.campaign-desc{font-size:12px;line-height:1.7;opacity:0.85;margin-bottom:10px;font-style:italic}
+.campaign-tasks{display:flex;flex-direction:column;gap:5px}
+.campaign-task{display:flex;align-items:center;gap:8px;padding:7px 10px;background:rgba(0,0,0,0.3);border-radius:7px;font-size:11px;cursor:pointer;transition:all 0.3s}
+.campaign-task:hover{background:rgba(212,175,55,0.05)}
+.campaign-task.done{opacity:0.6}
+.campaign-task.done .task-text{text-decoration:line-through}
+.task-checkbox{width:16px;height:16px;border:2px solid rgba(212,175,55,0.4);border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.3s}
+.campaign-task.done .task-checkbox{background:#28a745;border-color:#28a745}
+.campaign-task.done .task-checkbox::after{content:'✓';color:#fff;font-size:10px;font-weight:bold}
+
+/* Funnel */
+.funnel-container{max-width:1000px;margin:0 auto}
+.funnel-calculator{background:rgba(255,255,255,0.02);border:1px solid rgba(212,175,55,0.2);border-radius:12px;padding:25px;margin-bottom:25px}
+.funnel-calculator h3{color:#d4af37;font-size:16px;font-weight:300;letter-spacing:2px;margin-bottom:18px;text-transform:uppercase;text-align:center}
+.funnel-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:18px}
+.funnel-visual{display:flex;flex-direction:column;gap:7px;margin-top:22px}
+.funnel-stage{padding:15px;border-radius:8px;text-align:center;transition:all 0.4s;position:relative;margin:0 auto}
+.funnel-stage-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;opacity:0.8;margin-bottom:4px}
+.funnel-stage-value{font-size:22px;font-weight:300;color:#fff;letter-spacing:1px}
+.funnel-stage-conversion{font-size:9px;opacity:0.7;margin-top:3px}
+.funnel-arrow{text-align:center;color:#d4af37;font-size:18px}
+.funnel-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:22px;padding:18px;background:rgba(212,175,55,0.05);border:1px solid rgba(212,175,55,0.2);border-radius:10px}
+.funnel-result{text-align:center}
+.funnel-result-value{font-size:24px;font-weight:200;color:#d4af37;letter-spacing:2px}
+.funnel-result-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;opacity:0.7;margin-top:4px}
+
+/* Toast */
+.toast-container{position:fixed;top:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:8px}
+.toast{background:#1a1a1a;padding:13px 18px;border-radius:8px;border-left:4px solid #d4af37;box-shadow:0 10px 40px rgba(0,0,0,0.5);min-width:280px;max-width:380px;animation:slideIn 0.4s ease-out;display:flex;align-items:center;gap:10px;color:#fff}
+.toast.success{border-left-color:#28a745}
+.toast.info{border-left-color:#4facfe}
+.toast-icon{font-size:22px}
+.toast-content{flex:1}
+.toast-title{color:#d4af37;font-weight:600;font-size:13px;margin-bottom:2px;letter-spacing:1px}
+.toast-message{color:#f4e5b0;font-size:11px;opacity:0.9}
+.toast-close{background:none;border:none;color:#fff;cursor:pointer;font-size:16px;opacity:0.6}
+@keyframes slideIn{from{transform:translateX(400px);opacity:0}to{transform:translateX(0);opacity:1}}
+
+footer{padding:50px 30px 30px;background:#000;text-align:center;border-top:1px solid rgba(212,175,55,0.2)}
+.footer-brand{font-size:13px;letter-spacing:8px;color:#d4af37;text-transform:uppercase;margin-bottom:12px}
+.footer-tagline{font-size:13px;font-style:italic;opacity:0.6;margin-bottom:25px;letter-spacing:1px}
+.footer-social{display:flex;justify-content:center;gap:12px;margin-bottom:25px}
+.social-btn{width:42px;height:42px;border-radius:50%;border:1px solid rgba(212,175,55,0.3);display:flex;align-items:center;justify-content:center;font-size:16px;text-decoration:none;transition:all 0.3s;color:#d4af37}
+.social-btn:hover{background:#d4af37;color:#0a0a0a;transform:translateY(-3px)}
+.footer-copy{font-size:10px;letter-spacing:2px;opacity:0.4;text-transform:uppercase}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.8s ease,transform 0.8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:768px){
+  .section{padding:50px 18px}
+  .main-nav{padding:10px 15px}
+  .persona-grid,.source-items{grid-template-columns:1fr}
+  .crm-form{padding:18px}
+  .kpi-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<section class="hero">
+  <div class="clouds"></div>
+  <div class="sun"></div>
+  <div class="hero-content">
+    <div class="hero-brand">Serenity • Contact Acquisition System</div>
+    <h1 class="hero-title">Find. Connect.<br>Convert.</h1>
+    <p class="hero-subtitle">Complete system to acquire, track, and convert investor personas into closed deals. Lead sources, outreach templates, CRM tracking, and campaign calendars — all in one platform.</p>
+    <div class="hero-badges">
+      <div class="hero-badge">👥 6 Investor Personas</div>
+      <div class="hero-badge">📍 42+ Lead Sources</div>
+      <div class="hero-badge">💬 Ready Templates</div>
+      <div class="hero-badge">📊 Mini-CRM</div>
+    </div>
+  </div>
+</section>
+
+<nav class="main-nav">
+  <div class="nav-tabs">
+    <button class="nav-tab active" data-tab="personas">👥 Personas</button>
+    <button class="nav-tab" data-tab="sources">📍 Lead Sources</button>
+    <button class="nav-tab" data-tab="templates">💬 Templates</button>
+    <button class="nav-tab" data-tab="crm">📊 Contact Tracker</button>
+    <button class="nav-tab" data-tab="campaign">📅 Campaign Plan</button>
+    <button class="nav-tab" data-tab="funnel">📈 Funnel Calculator</button>
+  </div>
+</nav>
+
+<!-- PERSONAS -->
+<div id="tab-personas" class="tab-content active">
+  <section class="section">
+    <div class="section-header reveal">
+      <div class="section-label">Know Your Target</div>
+      <h2 class="section-title">Persona Acquisition Plans</h2>
+      <p class="section-subtitle">Each investor persona has unique behaviors and hangouts. Here's exactly how to find and convert each one.</p>
+    </div>
+
+    <div class="persona-grid">
+      
+      <div class="persona-card reveal">
+        <div class="persona-header">
+          <div class="persona-icon">👨‍⚕️</div>
+          <div class="persona-title"><h3>The Yield Hunter</h3><p>Doctors, CAs, Retired Officials • ₹50L-2Cr</p></div>
+        </div>
+        <div class="persona-section">
+          <h4>📍 Where to Find Them</h4>
+          <ul class="source-list">
+            <li><strong>IMA Jaipur</strong> chapter events</li>
+            <li><strong>ICAI Rajasthan</strong> branch seminars</li>
+            <li><strong>Rotary/Lions Club</strong> weekly meets</li>
+            <li><strong>Bank VIP lounges</strong> — relationship managers</li>
+            <li><strong>Senior living communities</strong> — Ashiana, Ansal</li>
+          </ul>
+        </div>
+        <div class="persona-section">
+          <h4>🎯 Acquisition Strategy</h4>
+          <div class="strategy-box">
+            <strong>Approach:</strong> "Rental yield" language, not "appreciation".<br>
+            <strong>Hook:</strong> "8-10% tax-efficient rental income — higher than FDs."<br>
+            <strong>Channel:</strong> In-person at professional events + WhatsApp follow-up.
+          </div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-item"><div class="kpi-value">45-60</div><div class="kpi-label">Age</div></div>
+          <div class="kpi-item"><div class="kpi-value">3-6 mo</div><div class="kpi-label">Decision</div></div>
+          <div class="kpi-item"><div class="kpi-value">25%</div><div class="kpi-label">Conversion</div></div>
+        </div>
+      </div>
+
+      <div class="persona-card reveal">
+        <div class="persona-header">
+          <div class="persona-icon">🏛️</div>
+          <div class="persona-title"><h3>The Legacy Builder</h3><p>Marwari/Business Families • ₹2Cr-10Cr</p></div>
+        </div>
+        <div class="persona-section">
+          <h4>📍 Where to Find Them</h4>
+          <ul class="source-list">
+            <li><strong>FICCI / CII Rajasthan</strong> chapter meetings</li>
+            <li><strong>Marwari Sammelan</strong> events & gatherings</li>
+            <li><strong>Jewellers Association</strong> — Johari Bazaar</li>
+            <li><strong>Family office networks</strong> — CA referrals</li>
+            <li><strong>Jaipur Golf Club</strong> members</li>
+          </ul>
+        </div>
+        <div class="persona-section">
+          <h4>🎯 Acquisition Strategy</h4>
+          <div class="strategy-box">
+            <strong>Approach:</strong> "Generational wealth" + "land banking" language.<br>
+            <strong>Hook:</strong> "DMIC corridor land — 300-600% in 5 years."<br>
+            <strong>Channel:</strong> Warm introductions via CAs/lawyers. Private dinners.
+          </div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-item"><div class="kpi-value">40-65</div><div class="kpi-label">Age</div></div>
+          <div class="kpi-item"><div class="kpi-value">6-12 mo</div><div class="kpi-label">Decision</div></div>
+          <div class="kpi-item"><div class="kpi-value">15%</div><div class="kpi-label">Conversion</div></div>
+        </div>
+      </div>
+
+      <div class="persona-card reveal">
+        <div class="persona-header">
+          <div class="persona-icon">💼</div>
+          <div class="persona-title"><h3>Aspiring Middle Class</h3><p>IT, Teachers, Bankers • ₹20L-50L</p></div>
+        </div>
+        <div class="persona-section">
+          <h4>📍 Where to Find Them</h4>
+          <ul class="source-list">
+            <li><strong>LinkedIn</strong> — Jaipur IT professionals</li>
+            <li><strong>Facebook Groups</strong> — "Flats in Jaipur"</li>
+            <li><strong>99acres/MagicBricks</strong> — active searchers</li>
+            <li><strong>Corporate parks</strong> — Genpact, Infosys</li>
+            <li><strong>Govt colonies</strong> — teacher/banker societies</li>
+          </ul>
+        </div>
+        <div class="persona-section">
+          <h4>🎯 Acquisition Strategy</h4>
+          <div class="strategy-box">
+            <strong>Approach:</strong> "EMI less than rent" + "pre-launch price lock".<br>
+            <strong>Hook:</strong> "₹28,000/month EMI for your own 3BHK."<br>
+            <strong>Channel:</strong> Facebook/Instagram ads + weekend site visits.
+          </div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-item"><div class="kpi-value">28-40</div><div class="kpi-label">Age</div></div>
+          <div class="kpi-item"><div class="kpi-value">1-3 mo</div><div class="kpi-label">Decision</div></div>
+          <div class="kpi-item"><div class="kpi-value">8-12%</div><div class="kpi-label">Conversion</div></div>
+        </div>
+      </div>
+
+      <div class="persona-card reveal">
+        <div class="persona-header">
+          <div class="persona-icon">🌍</div>
+          <div class="persona-title"><h3>The NRI Investor</h3><p>Non-Resident Indians • ₹1Cr-5Cr</p></div>
+        </div>
+        <div class="persona-section">
+          <h4>📍 Where to Find Them</h4>
+          <ul class="source-list">
+            <li><strong>Pravasi Bharatiya Divas</strong> events</li>
+            <li><strong>LinkedIn</strong> — "Jaipur origin" + USA/UAE/UK</li>
+            <li><strong>NRI Facebook groups</strong> — "Rajasthani in USA"</li>
+            <li><strong>Indian embassies</strong> — cultural events</li>
+            <li><strong>YouTube channels</strong> — NRI investment content</li>
+          </ul>
+        </div>
+        <div class="persona-section">
+          <h4>🎯 Acquisition Strategy</h4>
+          <div class="strategy-box">
+            <strong>Approach:</strong> "Trust + Transparency + Hand-holding".<br>
+            <strong>Hook:</strong> "RERA-verified, video tours, complete legal handling."<br>
+            <strong>Channel:</strong> YouTube webinars + WhatsApp video calls.
+          </div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-item"><div class="kpi-value">35-60</div><div class="kpi-label">Age</div></div>
+          <div class="kpi-item"><div class="kpi-value">3-9 mo</div><div class="kpi-label">Decision</div></div>
+          <div class="kpi-item"><div class="kpi-value">18%</div><div class="kpi-label">Conversion</div></div>
+        </div>
+      </div>
+
+      <div class="persona-card reveal">
+        <div class="persona-header">
+          <div class="persona-icon">🚀</div>
+          <div class="persona-title"><h3>Speculative Aggressor</h3><p>Young Entrepreneurs • ₹10L-50L</p></div>
+        </div>
+        <div class="persona-section">
+          <h4>📍 Where to Find Them</h4>
+          <ul class="source-list">
+            <li><strong>TiE Rajasthan</strong> startup meetups</li>
+            <li><strong>Instagram</strong> — #JaipurRealEstate</li>
+            <li><strong>Trading communities</strong> — stock market groups</li>
+            <li><strong>BNI / JCI Jaipur</strong> chapters</li>
+            <li><strong>Crypto/DeFi forums</strong> — high-return seekers</li>
+          </ul>
+        </div>
+        <div class="persona-section">
+          <h4>🎯 Acquisition Strategy</h4>
+          <div class="strategy-box">
+            <strong>Approach:</strong> "400%+ returns" + "early bird" messaging.<br>
+            <strong>Hook:</strong> "Get in before 160ft road upgrade — 300% in 3 yrs."<br>
+            <strong>Channel:</strong> Instagram reels + FOMO-driven webinars.
+          </div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-item"><div class="kpi-value">25-40</div><div class="kpi-label">Age</div></div>
+          <div class="kpi-item"><div class="kpi-value">2-6 wk</div><div class="kpi-label">Decision</div></div>
+          <div class="kpi-item"><div class="kpi-value">5-8%</div><div class="kpi-label">Conversion</div></div>
+        </div>
+      </div>
+
+      <div class="persona-card reveal">
+        <div class="persona-header">
+          <div class="persona-icon">🎓</div>
+          <div class="persona-title"><h3>Education Investor</h3><p>Coaching Owners, Trusts • ₹1Cr-5Cr</p></div>
+        </div>
+        <div class="persona-section">
+          <h4>📍 Where to Find Them</h4>
+          <ul class="source-list">
+            <li><strong>Coaching hubs</strong> — Sikar, Kota, Jaipur</li>
+            <li><strong>Educational trust meets</strong> — school owner associations</li>
+            <li><strong>EdTech conferences</strong> — BYJU's, Unacademy partners</li>
+            <li><strong>University networks</strong> — MNIT, IIT J alumni</li>
+            <li><strong>PG/hostel operators</strong> — student housing chains</li>
+          </ul>
+        </div>
+        <div class="persona-section">
+          <h4>🎯 Acquisition Strategy</h4>
+          <div class="strategy-box">
+            <strong>Approach:</strong> "Recession-proof demand" + "9-12% yield".<br>
+            <strong>Hook:</strong> "15,000 students need beds yearly — 98% occupancy."<br>
+            <strong>Channel:</strong> Direct visits to coaching centers + WhatsApp networks.
+          </div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-item"><div class="kpi-value">40-60</div><div class="kpi-label">Age</div></div>
+          <div class="kpi-item"><div class="kpi-value">4-8 mo</div><div class="kpi-label">Decision</div></div>
+          <div class="kpi-item"><div class="kpi-value">20%</div><div class="kpi-label">Conversion</div></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<!-- LEAD SOURCES -->
+<div id="tab-sources" class="tab-content">
+  <section class="section">
+    <div class="section-header reveal">
+      <div class="section-label">42+ Verified Sources</div>
+      <h2 class="section-title">Lead Source Directory</h2>
+      <p class="section-subtitle">Where to find investors, categorized by platform and persona.</p>
+    </div>
+
+    <div class="sources-container">
+      
+      <div class="source-category reveal">
+        <div class="source-category-header">
+          <div class="source-category-icon">💼</div>
+          <div class="source-category-title">LinkedIn Groups</div>
+          <div class="source-category-count">8 Sources</div>
+        </div>
+        <div class="source-items">
+          <div class="source-item"><div class="source-item-header"><div class="source-item-name">Jaipur Real Estate Investors</div><div class="source-item-platform">LinkedIn</div></div><div class="source-item-desc">2,847 members — HNIs, builders, investors</div><div class="source-item-meta"><span>Active daily</span><a href="https://www.linkedin.com/search/groups/" target="_blank" class="source-item-link">Visit →</a></div></div>
+          <div class="source-item"><div class="source-item-header"><div class="source-item-name">NRI Property Investors India</div><div class="source-item-platform">LinkedIn</div></div><div class="source-item-desc">15,000+ NRIs looking for Indian opportunities</div><div class="source-item-meta"><span>High quality</span><a href="https://www.linkedin.com/groups/2596684/" target="_blank" class="source-item-link">Visit →</a></div></div>
+          <div class="source-item"><div class="source-item-header"><div class="source-item-name">Rajasthan Business Network</div><div class="source-item-platform">LinkedIn</div></div><div class="source-item-desc">Marwari business families — legacy builders</div><div class="source-item-meta"><span>Premium</span><a href="https://www.linkedin.com/search/groups/" target="_blank" class="source-item-link">Visit →</a></div></div>
+          <div class="source-item"><div class="source-item-header"><div class="source-item-name">IMA Rajasthan</div><div class="source-item-platform">LinkedIn</div></div><div class="source-item-desc">Doctors across Rajasthan — yield hunters</div><div class="source-item-meta"><span>Targeted</span><a href="https://www.linkedin.com/search/people/" target="_blank" class="source-item-link">Visit →</a></div></div>
+          <div class="source-item"><div class="source-item-header"><div class="source-item-name">Chartered Accountants Jaipur</div><div class="source-item-platform">LinkedIn</div></div><div class="source-item-desc">CAs advising HNIs — referral goldmine</div><div class="source-item-meta"><span>Referral partners</span><a href="https://www.linkedin.com/search/people/" target="_blank" class="source-item-link">Visit →</a></div></div>
+          <div class="source-item"><div class="source-item-header"><div class="source-item-name">EdTech Founders India</div><div class="source-item-platform">LinkedIn</div></div><div class="source-item-desc">Coaching owners — education investors</div><div class="source-item-meta"><span>Niche</span><a href="https://www.linkedin.com/search/groups/" target="_blank" class="source-item-link">Visit →</a></div></div>
+          <div class="source-item"><div class="source-item-header"><div class="source-item-name">RE Investors Mastermind</div><div class="source-item-platform">LinkedIn</div></div><div class="source-item-desc">Global RE investors — speculative aggressors</div><div class="source-item-meta"><span>High-ticket</span><a href="https://www.linkedin.com/groups/2368874/" target="_blank" class="source-item-link">Visit →</a></div></div>
+          <div class="source-item"><div class="source-item-header"><div class="source-item-name">Startup Rajasthan</div><div class="source-item-platform">LinkedIn</div></div><div class="source-item-desc">Young entrepreneurs with capital</div><div class="source-item-meta"><span>Emerging</span><a href="https://www.linkedin.com/search/groups/" target="_blank" class="source-item-link">Visit →</a></div></div>
+        </div>
+      </div>
+
+      <div class="source-category reveal">
+        <div class="source-category-header">
+          <div class="source-category-icon">💬</div>
+          <div class="source-category-title">WhatsApp Communities</div>
+          <div class="source-category-count">6 Sources</div>
+        </div>
+        <div class="source-items">
+          <div class="source-item"><div class="source-item-header"><div class="source-item-name">Jaipur Property Deals</div><div class="source-item-platform">WhatsApp</div></div><div class="source-item-desc">5,000+ members — daily deals</div><div class="source-item-meta"><span>Very active</span><span class="source-item-link">Request Invite →</span></div></div>
+          <div class="source-item"><div class="source-item-header"><div class="source-item-name">NRI Jaipur Investment Forum</div><div class="source-item-platform">WhatsApp</div></div><div class="source-item-desc">1,200 NRIs — exclusive opportunities</div><div class="source-item-meta"><span>Premium</span><span class="source-item-link">Request Invite →</span></div></div>
+          <div class="source-item"><div class="source-item-header"><div class="source-item-name">Jaipur Builders Association</div><div class="source-item-platform">WhatsApp</div></div><div class="source-item-desc">312 verified builders — JV opportunities</div><div class="source-item-meta"><span>B2B</span><span class="source-item-link">Request Invite →</span></div></div>
+          <div class="source-item"><div class="source-item-header"><div class="source-item-name">RWA Leaders Jaipur</div><div class="source-item-platform">WhatsApp</div></div><div class="source-item-desc">500+ RWA presidents — resale leads</div><div class="source-item-meta"><span>Hyperlocal</span><span class="source-item-link">Request Invite →</span></div></div>
+          <div class="source-item"><div class="source-item-header"><div class="source-item-name">Jaipur Doctors Network</div><div class="source-item-platform">WhatsApp</div></div><div class="source-item-desc">800+ medical professionals</div><div class="source-item-meta"><span>Targeted</span><span class="source-item-link">Request Invite →</span></div></div>
+          <div class="source-item"><div class="source-item-header"><div class="source-item-name">Coaching Owners Rajasthan</div><div class="source-item-platform">WhatsApp</div></div><div class="source-item-desc">200+ coaching center owners</div><div class="source-item-meta"><span>Niche</span><span class="source-item-link">Request Invite →</span></div></div>
+        </div>
+      </div>
+
+      <div class="source-category reveal">
+        <div class="source-category-header">
+          <div class="source-category-icon">📘</div>
+          <div class="source-category-title">Facebook Groups</div>
+          <div class="source-category-count">7 Sources</div>
+        </div>
+        <div class="source-items">
+          <div class="source-item"><div class="source-item-header"><div class="source-item-name">Flats & Houses in Jaipur</div><div class="source-item-platform">Facebook</div></div><div class="source-item-desc">45,000+ members — middle-class buyers</div><div class="source-item-meta"><span>Massive reach</span><a href="https://facebook.com/groups/" target="_blank" class="source-item-link">Join →</a></div></div>
+          <div class="source-item"><div class="source-item-header"><div class="source-item-name">Jaipur Real Estate Market</div><div class="source-item-platform">Facebook</div></div><div class="source-item-desc">28,000+ members — investors & brokers</div><div class="source-item-meta"><span>High engagement</span><a href="https://facebook.com/groups/" target="_blank" class="source-item-link">Join →</a></div></div>
+          <div class="source-item"><div class="source-item-header"><div class="source-item-name">NRIs Investing in India</div><div class="source-item-platform">Facebook</div></div><div class="source-item-desc">120,000+ members — global NRI community</div><div class="source-item-meta"><span>Premium</span><a href="https://facebook.com/groups/" target="_blank" class="source-item-link">Join →</a></div></div>
+          <div class="source-item"><div class="source-item-header"><div class="source-item-name">Marwari Business Network</div><div class="source-item-platform">Facebook</div></div><div class="source-item-desc">85,000+ members — legacy builders</div><div class="source-item-meta"><span>High-value</span><a href="https://facebook.com/groups/" target="_blank" class="source-item-link">Join →</a></div></div>
+          <div class="source-item"><div class="source-item-header"><div class="source-item-name">Jaipur Property Investment Tips</div><div class="source-item-platform">Facebook</div></div><div class="source-item-desc">18,000+ members — aspiring investors</div><div class="source-item-meta"><span>Education-first</span><a href="https://facebook.com/groups/" target="_blank" class="source-item-link">Join →</a></div></div>
+          <div class="source-item"><div class="source-item-header"><div class="source-item-name">Rajasthan Industrial Development</div><div class="source-item-platform">Facebook</div></div><div class="source-item-desc">12,000+ members — MSME owners</div><div class="source-item-meta"><span>Commercial</span><a href="https://facebook.com/groups/" target="_blank" class="source-item-link">Join →</a></div></div>
+          <div class="source-item"><div class="source-item-header"><div class="source-item-name">Jaipur Startup Community</div><div class="source-item-platform">Facebook</div></div><div class="source-item-desc">22,000+ members — young entrepreneurs</div><div class="source-item-meta"><span>Young investors</span><a href="https://facebook.com/groups/" target="_blank" class="source-item-link">Join →</a></div></div>
+        </div>
+      </div>
+
+      <div class="source-category reveal">
+        <div class="source-category-header">
+          <div class="source-category-icon">🤝</div>
+          <div class="source-category-title">Offline & Events</div>
+          <div class="source-category-count">8 Sources</div>
+        </div>
+        <div class="source-items">
+          <div class="source-item"><div class="source-item-header"><div class="source-item-name">CREDAI Property Expos</div><div class="source-item-platform">Event</div></div><div class="source-item-desc">Quarterly at JECC — all personas</div><div class="source-item-meta"><span>High conversion</span><span class="source-item-link">Book Stall →</span></div></div>
+          <div class="source-item"><div class="source-item-header"><div class="source-item-name">Rajasthan RERA Seminars</div><div class="source-item-platform">Event</div></div><div class="source-item-desc">Govt-organized — serious buyers</div><div class="source-item-meta"><span>Verified leads</span><span class="source-item-link">Register →</span></div></div>
+          <div class="source-item"><div class="source-item-header"><div class="source-item-name">Bank Loan Melas</div><div class="source-item-platform">Event</div></div><div class="source-item-desc">SBI, HDFC, ICICI camps — pre-approved</div><div class="source-item-meta"><span>Hot leads</span><span class="source-item-link">Partner →</span></div></div>
+          <div class="source-item"><div class="source-item-header"><div class="source-item-name">Rotary/Lions Club</div><div class="source-item-platform">Networking</div></div><div class="source-item-desc">Weekly meets — doctors, CAs, business</div><div class="source-item-meta"><span>Yield hunters</span><span class="source-item-link">Join →</span></div></div>
+          <div class="source-item"><div class="source-item-header"><div class="source-item-name">Jaipur Golf Club</div><div class="source-item-platform">Club</div></div><div class="source-item-desc">Membership — HNIs, legacy builders</div><div class="source-item-meta"><span>Premium</span><span class="source-item-link">Apply →</span></div></div>
+          <div class="source-item"><div class="source-item-header"><div class="source-item-name">TiE Rajasthan Events</div><div class="source-item-platform">Startup</div></div><div class="source-item-desc">Monthly meets — young entrepreneurs</div><div class="source-item-meta"><span>Speculative</span><span class="source-item-link">Attend →</span></div></div>
+          <div class="source-item"><div class="source-item-header"><div class="source-item-name">Marwari Sammelan</div><div class="source-item-platform">Cultural</div></div><div class="source-item-desc">Annual business family gathering</div><div class="source-item-meta"><span>High-ticket</span><span class="source-item-link">Register →</span></div></div>
+          <div class="source-item"><div class="source-item-header"><div class="source-item-name">NRI Meet (Dubai/Singapore)</div><div class="source-item-platform">International</div></div><div class="source-item-desc">Quarterly NRI investor meets</div><div class="source-item-meta"><span>Global</span><span class="source-item-link">Host →</span></div></div>
+        </div>
+      </div>
+
+      <div class="source-category reveal">
+        <div class="source-category-header">
+          <div class="source-category-icon">🔗</div>
+          <div class="source-category-title">Professional Referrals</div>
+          <div class="source-category-count">7 Sources</div>
+        </div>
+        <div class="source-items">
+          <div class="source-item"><div class="source-item-header"><div class="source-item-name">CA Firms (Top 20 Jaipur)</div><div class="source-item-platform">Referral</div></div><div class="source-item-desc">10-15% referral fee on closed deals</div><div class="source-item-meta"><span>Highest quality</span><span class="source-item-link">Partner →</span></div></div>
+          <div class="source-item"><div class="source-item-header"><div class="source-item-name">Property Lawyers</div><div class="source-item-platform">Referral</div></div><div class="source-item-desc">Handling registrations & disputes</div><div class="source-item-meta"><span>Verified</span><span class="source-item-link">Network →</span></div></div>
+          <div class="source-item"><div class="source-item-header"><div class="source-item-name">Bank Relationship Managers</div><div class="source-item-platform">Referral</div></div><div class="source-item-desc">HNI branches — pre-approved customers</div><div class="source-item-meta"><span>Hot leads</span><span class="source-item-link">Connect →</span></div></div>
+          <div class="source-item"><div class="source-item-header"><div class="source-item-name">Wealth Managers</div><div class="source-item-platform">Referral</div></div><div class="source-item-desc">ICICI, HDFC Wealth — HNI clients</div><div class="source-item-meta"><span>Premium</span><span class="source-item-link">Partner →</span></div></div>
+          <div class="source-item"><div class="source-item-header"><div class="source-item-name">Interior Designers</div><div class="source-item-platform">Referral</div></div><div class="source-item-desc">New homeowners need interiors</div><div class="source-item-meta"><span>Post-sale</span><span class="source-item-link">Network →</span></div></div>
+          <div class="source-item"><div class="source-item-header"><div class="source-item-name">Vastu Consultants</div><div class="source-item-platform">Referral</div></div><div class="source-item-desc">Clients consult before buying</div><div class="source-item-meta"><span>Pre-decision</span><span class="source-item-link">Partner →</span></div></div>
+          <div class="source-item"><div class="source-item-header"><div class="source-item-name">Existing Clients</div><div class="source-item-platform">Referral</div></div><div class="source-item-desc">₹10,000/referral program</div><div class="source-item-meta"><span>Highest conversion</span><span class="source-item-link">Activate →</span></div></div>
+        </div>
+      </div>
+
+      <div class="source-category reveal">
+        <div class="source-category-header">
+          <div class="source-category-icon">🌐</div>
+          <div class="source-category-title">Property Portals</div>
+          <div class="source-category-count">6 Sources</div>
+        </div>
+        <div class="source-items">
+          <div class="source-item"><div class="source-item-header"><div class="source-item-name">99acres Leads</div><div class="source-item-platform">Portal</div></div><div class="source-item-desc">Paid packages — middle-class buyers</div><div class="source-item-meta"><span>Volume</span><a href="https://99acres.com" target="_blank" class="source-item-link">Subscribe →</a></div></div>
+          <div class="source-item"><div class="source-item-header"><div class="source-item-name">MagicBricks Premium</div><div class="source-item-platform">Portal</div></div><div class="source-item-desc">Top-listed — high-intent inquiries</div><div class="source-item-meta"><span>Quality</span><a href="https://magicbricks.com" target="_blank" class="source-item-link">Subscribe →</a></div></div>
+          <div class="source-item"><div class="source-item-header"><div class="source-item-name">Housing.com Agent Plan</div><div class="source-item-platform">Portal</div></div><div class="source-item-desc">Verified buyer connections</div><div class="source-item-meta"><span>Pre-verified</span><a href="https://housing.com" target="_blank" class="source-item-link">Subscribe →</a></div></div>
+          <div class="source-item"><div class="source-item-header"><div class="source-item-name">NoBroker Premium</div><div class="source-item-platform">Portal</div></div><div class="source-item-desc">Direct owner/buyer connections</div><div class="source-item-meta"><span>Direct</span><a href="https://nobroker.in" target="_blank" class="source-item-link">Subscribe →</a></div></div>
+          <div class="source-item"><div class="source-item-header"><div class="source-item-name">Square Yards Partner</div><div class="source-item-platform">Portal</div></div><div class="source-item-desc">Channel partner — NRI & HNI leads</div><div class="source-item-meta"><span>Premium</span><a href="https://squareyards.com" target="_blank" class="source-item-link">Partner →</a></div></div>
+          <div class="source-item"><div class="source-item-header"><div class="source-item-name">PropTiger Advisory</div><div class="source-item-platform">Portal</div></div><div class="source-item-desc">Advisory partner — investor matchmaking</div><div class="source-item-meta"><span>Data-driven</span><a href="https://proptiger.com" target="_blank" class="source-item-link">Partner →</a></div></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<!-- TEMPLATES -->
+<div id="tab-templates" class="tab-content">
+  <section class="section">
+    <div class="section-header reveal">
+      <div class="section-label">Copy-Paste Ready</div>
+      <h2 class="section-title">Outreach Templates</h2>
+      <p class="section-subtitle">Pre-written messages for WhatsApp, Email, LinkedIn, and Calls.</p>
+    </div>
+
+    <div class="templates-container">
+      <div class="template-tabs reveal">
+        <button class="template-tab active" onclick="switchTemplate('whatsapp')">💬 WhatsApp</button>
+        <button class="template-tab" onclick="switchTemplate('email')">✉️ Email</button>
+        <button class="template-tab" onclick="switchTemplate('linkedin')">💼 LinkedIn</button>
+        <button class="template-tab" onclick="switchTemplate('call')">📞 Cold Call</button>
+        <button class="template-tab" onclick="switchTemplate('followup')">🔄 Follow-Up</button>
+      </div>
+
+      <div class="template-content active" id="template-whatsapp">
+        <div class="template-card reveal">
+          <div class="template-card-header"><div class="template-card-title">👨‍⚕️ For Yield Hunter</div><div class="template-card-badge">High Conversion</div></div>
+          <div class="template-body" id="tpl-1">Namaste [Name] ji,
+
+I'm [Your Name] from Serenity PropTech Advisors.
+
+We have a verified commercial property in Vaishali Nagar delivering 9.2% rental yield — higher than FDs, with capital appreciation on top.
+
+Current tenant: [Brand Name] on 9-year lease.
+Monthly income: ₹75,000 (post-EMI)
+Total investment: ₹85 Lakh
+
+Would you be open to a 15-minute call this week?
+
+Best regards,
+[Your Name]
++91 98765 43210</div>
+          <div class="template-actions">
+            <button class="template-btn primary" onclick="copyTemplate('tpl-1')">📋 Copy</button>
+            <button class="template-btn whatsapp" onclick="sendWhatsApp('tpl-1')">💬 Send via WhatsApp</button>
+          </div>
+        </div>
+
+        <div class="template-card reveal">
+          <div class="template-card-header"><div class="template-card-title">🏛️ For Legacy Builder</div><div class="template-card-badge">Premium</div></div>
+          <div class="template-body" id="tpl-2">Respected [Name] ji,
+
+I'm reaching out regarding a rare land banking opportunity along DMIC near Phulera (45 min from Jaipur).
+
+Key highlights:
+• 5 acres on 160ft road — ₹25,000/sqyd
+• NA conversion in process (60% complete)
+• Projected 300% appreciation in 5 years
+• DMIC feeder road announcement next quarter
+
+I'd be honored to present this to you in person — perhaps over coffee at Rambagh or ITC?
+
+Warm regards,
+[Your Name]
+Serenity PropTech Advisors
++91 98765 43210</div>
+          <div class="template-actions">
+            <button class="template-btn primary" onclick="copyTemplate('tpl-2')">📋 Copy</button>
+            <button class="template-btn whatsapp" onclick="sendWhatsApp('tpl-2')">💬 Send via WhatsApp</button>
+          </div>
+        </div>
+
+        <div class="template-card reveal">
+          <div class="template-card-header"><div class="template-card-title">💼 For Aspiring Middle Class</div><div class="template-card-badge">Volume Play</div></div>
+          <div class="template-body" id="tpl-3">Hi [Name],
+
+Still paying ₹18,000 rent? 🏠
+
+What if that same money gets you a 3BHK in Jagatpura — YOUR own home?
+
+Here's the math:
+• Property price: ₹62 Lakh
+• Down payment: ₹6.2 Lakh (just 10%)
+• EMI: ₹42,000 (with tax benefit = effective ₹28,000)
+• In 5 years: Property value ~₹1.1 Crore
+
+Pre-launch prices end this month. Want a FREE 7-day advisory session?
+
+Reply "YES" and I'll send details.
+
+[Your Name]
+Serenity PropTech
++91 98765 43210</div>
+          <div class="template-actions">
+            <button class="template-btn primary" onclick="copyTemplate('tpl-3')">📋 Copy</button>
+            <button class="template-btn whatsapp" onclick="sendWhatsApp('tpl-3')">💬 Send via WhatsApp</button>
+          </div>
+        </div>
+
+        <div class="template-card reveal">
+          <div class="template-card-header"><div class="template-card-title">🌍 For NRI Investor</div><div class="template-card-badge">Trust-First</div></div>
+          <div class="template-body" id="tpl-4">Namaste [Name] ji,
+
+I understand you're based in [Country] and looking to invest in Jaipur real estate.
+
+We specialize in helping NRIs invest safely from abroad:
+✅ RERA-verified properties only
+✅ Live video site tours (WhatsApp/Zoom)
+✅ Complete legal handling (PoA, registration)
+✅ Post-purchase property management
+✅ Zero builder commission
+
+Current opportunity: Premium 3BHK in C-Scheme
+• Price: ₹1.8 Crore
+• Rental yield: 5.5% (₹82,500/month)
+• Appreciation: 18% CAGR (last 5 years)
+
+Available for a 20-min video call this weekend?
+
+Best regards,
+[Your Name]
+Serenity PropTech Advisors
++91 98765 43210</div>
+          <div class="template-actions">
+            <button class="template-btn primary" onclick="copyTemplate('tpl-4')">📋 Copy</button>
+            <button class="template-btn whatsapp" onclick="sendWhatsApp('tpl-4')">💬 Send via WhatsApp</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="template-content" id="template-email">
+        <div class="template-card reveal">
+          <div class="template-card-header"><div class="template-card-title">✉️ Cold Email — Professional</div><div class="template-card-badge">B2B Outreach</div></div>
+          <div class="template-body" id="tpl-5">Subject: Exclusive Investment Opportunity in Jaipur — 22% CAGR
+
+Dear [Name],
+
+I'm [Your Name], leading advisory at Serenity PropTech Advisors in Jaipur.
+
+Based on your profile as a [profession], I believe you may be interested in a curated real estate opportunity.
+
+OPPORTUNITY OVERVIEW:
+━━━━━━━━━━━━━━━━━━━━━━━
+Location: Jagatpura Extension (160ft road)
+Type: Premium 3BHK Group Housing
+Price: ₹68 Lakh (pre-launch)
+Expected Appreciation: 22% CAGR over 5 years
+Rental Yield: 3.5% (₹2 Lakh/year)
+RERA Status: Registered (RAJ/P/2026/XXXX)
+
+WHY THIS MAKES SENSE:
+━━━━━━━━━━━━━━━━━━━━━━━
+• IT corridor expansion — 5 new tech parks
+• Metro Phase 2 connectivity (2027)
+• Pre-launch pricing — 15% below market
+• Zero commission from builder
+
+Would [Day] at [Time] work for a 30-minute call?
+
+Warm regards,
+[Your Name]
+PropTech Advisor | Serenity
++91 98765 43210
+advisors@serenity.legacy</div>
+          <div class="template-actions">
+            <button class="template-btn primary" onclick="copyTemplate('tpl-5')">📋 Copy</button>
+            <button class="template-btn email" onclick="sendEmail('tpl-5')">✉️ Send via Email</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="template-content" id="template-linkedin">
+        <div class="template-card reveal">
+          <div class="template-card-header"><div class="template-card-title">💼 Connection Request</div><div class="template-card-badge">300 char limit</div></div>
+          <div class="template-body" id="tpl-6">Hi [Name], I noticed your work in [industry] and thought we might share interests in Jaipur's growth story. I advise professionals on real estate investments with 18%+ CAGR. Would love to connect. — [Your Name], Serenity PropTech</div>
+          <div class="template-actions"><button class="template-btn primary" onclick="copyTemplate('tpl-6')">📋 Copy</button></div>
+        </div>
+
+        <div class="template-card reveal">
+          <div class="template-card-header"><div class="template-card-title">💼 Follow-Up Message</div><div class="template-card-badge">After Connection</div></div>
+          <div class="template-body" id="tpl-7">Hi [Name], thanks for connecting!
+
+I noticed you're in [Industry]. Many professionals in your field are diversifying into Jaipur real estate — especially the [corridor] which is seeing 22% CAGR.
+
+Quick question: Are you exploring any real estate investments, or is this not on your radar?
+
+No pressure either way — just trying to understand if there's a way I could add value.
+
+Best,
+[Your Name]</div>
+          <div class="template-actions"><button class="template-btn primary" onclick="copyTemplate('tpl-7')">📋 Copy</button></div>
+        </div>
+      </div>
+
+      <div class="template-content" id="template-call">
+        <div class="template-card reveal">
+          <div class="template-card-header"><div class="template-card-title">📞 Cold Call Script — Yield Hunter</div><div class="template-card-badge">60 seconds</div></div>
+          <div class="template-body" id="tpl-8">OPENING (10 sec):
+"Namaste [Name] ji, this is [Your Name] from Serenity PropTech. Do you have 60 seconds?"
+
+HOOK (20 sec):
+"We work with doctors and CAs in Jaipur who want rental income higher than FDs but lower risk than stocks. We just verified a commercial property delivering 9.2% annual yield — would that be interesting?"
+
+QUALIFY (20 sec):
+"Quick question — are you currently investing in real estate, or is this new territory?"
+
+CLOSE (10 sec):
+"I'd love to send you a 1-page summary on WhatsApp — what's the best number? And would [Day] at [Time] work for a 15-minute call?"
+
+OBJECTION HANDLERS:
+• "Not interested" → "Understand. May I add you to our quarterly market update list? No sales, just data."
+• "Send email" → "Absolutely. What's your email?"
+• "Already invested" → "Great. Many clients diversify. Would a second opinion on your portfolio be valuable?"</div>
+          <div class="template-actions"><button class="template-btn primary" onclick="copyTemplate('tpl-8')">📋 Copy</button></div>
+        </div>
+      </div>
+
+      <div class="template-content" id="template-followup">
+        <div class="template-card reveal">
+          <div class="template-card-header"><div class="template-card-title">🔄 Day 3 Follow-Up</div><div class="template-card-badge">After Initial Contact</div></div>
+          <div class="template-body" id="tpl-9">Hi [Name],
+
+Just following up on my message from [Day]. Quick update:
+
+The [property type] in [location] has received 3 new inquiries this week — prices likely to increase by 5% next month.
+
+Would a 15-minute call this week make sense to lock in current pricing?
+
+Best,
+[Your Name]</div>
+          <div class="template-actions">
+            <button class="template-btn primary" onclick="copyTemplate('tpl-9')">📋 Copy</button>
+            <button class="template-btn whatsapp" onclick="sendWhatsApp('tpl-9')">💬 Send via WhatsApp</button>
+          </div>
+        </div>
+
+        <div class="template-card reveal">
+          <div class="template-card-header"><div class="template-card-title">🔄 Day 7 Follow-Up (Value-Add)</div><div class="template-card-badge">Educational</div></div>
+          <div class="template-body" id="tpl-10">Hi [Name],
+
+Thought you'd find this useful — our Q4 2026 Jaipur Real Estate Market Report:
+
+KEY HIGHLIGHTS:
+• Jagatpura: +22% YoY appreciation
+• Tonk Road: +25% (airport expansion)
+• Avg rental yield: 4.2% residential, 7.8% commercial
+• New infrastructure: 3 metro lines
+
+Full report attached. No sales pitch — just data.
+
+If any area catches your eye, happy to do a deep-dive analysis.
+
+Best,
+[Your Name]
+Serenity PropTech Advisors</div>
+          <div class="template-actions">
+            <button class="template-btn primary" onclick="copyTemplate('tpl-10')">📋 Copy</button>
+            <button class="template-btn whatsapp" onclick="sendWhatsApp('tpl-10')">💬 Send via WhatsApp</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- CRM -->
+<div id="tab-crm" class="tab-content">
+  <section class="section">
+    <div class="section-header reveal">
+      <div class="section-label">Mini-CRM</div>
+      <h2 class="section-title">Contact Tracker</h2>
+      <p class="section-subtitle">Track every lead, conversation, and deal. Data saved in your browser.</p>
+    </div>
+
+    <div class="crm-container">
+      <div class="crm-stats reveal">
+        <div class="crm-stat"><div class="crm-stat-value" id="crmTotal">0</div><div class="crm-stat-label">Total Leads</div></div>
+        <div class="crm-stat"><div class="crm-stat-value" id="crmNew">0</div><div class="crm-stat-label">New</div></div>
+        <div class="crm-stat"><div class="crm-stat-value" id="crmContacted">0</div><div class="crm-stat-label">Contacted</div></div>
+        <div class="crm-stat"><div class="crm-stat-value" id="crmInterested">0</div><div class="crm-stat-label">Interested</div></div>
+        <div class="crm-stat"><div class="crm-stat-value" id="crmMeeting">0</div><div class="crm-stat-label">Meeting Set</div></div>
+        <div class="crm-stat"><div class="crm-stat-value" id="crmClosed">0</div><div class="crm-stat-label">Closed Won</div></div>
+      </div>
+
+      <div class="crm-actions reveal">
+        <button class="action-btn primary" onclick="toggleCRMForm()">➕ Add New Lead</button>
+        <button class="action-btn" onclick="exportCRM()">📥 Export All</button>
+        <button class="action-btn" onclick="importCRM()">📤 Import</button>
+        <button class="action-btn danger" onclick="clearCRM()">🗑️ Clear All</button>
+      </div>
+
+      <div class="crm-form" id="crmForm">
+        <h3>📝 New Lead Entry</h3>
+        <div class="crm-grid">
+          <div class="crm-input-group"><label class="crm-label">Lead ID</label><input type="text" class="crm-input" id="leadId" placeholder="LEAD-001"></div>
+          <div class="crm-input-group"><label class="crm-label">Full Name *</label><input type="text" class="crm-input" id="leadName" placeholder="Rajesh Kumar"></div>
+        </div>
+        <div class="crm-grid">
+          <div class="crm-input-group"><label class="crm-label">Phone (WhatsApp) *</label><input type="tel" class="crm-input" id="leadPhone" placeholder="+91 98765 43210"></div>
+          <div class="crm-input-group"><label class="crm-label">Email</label><input type="email" class="crm-input" id="leadEmail" placeholder="email@example.com"></div>
+        </div>
+        <div class="crm-grid">
+          <div class="crm-input-group"><label class="crm-label">Persona Type *</label>
+            <select class="crm-select" id="leadPersona">
+              <option>Yield Hunter (Doctor/CA)</option>
+              <option>Legacy Builder (Business Family)</option>
+              <option>Aspiring Middle Class</option>
+              <option>NRI Investor</option>
+              <option>Speculative Aggressor</option>
+              <option>Education Investor</option>
+            </select>
+          </div>
+          <div class="crm-input-group"><label class="crm-label">Lead Source *</label>
+            <select class="crm-select" id="leadSource">
+              <option>LinkedIn</option><option>WhatsApp Group</option><option>Facebook Group</option>
+              <option>Referral</option><option>Event/Expo</option><option>Property Portal</option>
+              <option>Cold Outreach</option><option>Existing Client</option>
+            </select>
+          </div>
+        </div>
+        <div class="crm-grid">
+          <div class="crm-input-group"><label class="crm-label">Budget Range</label>
+            <select class="crm-select" id="leadBudget">
+              <option>₹20L - ₹50L</option><option>₹50L - ₹1Cr</option><option>₹1Cr - ₹3Cr</option>
+              <option>₹3Cr - ₹10Cr</option><option>₹10Cr+</option>
+            </select>
+          </div>
+          <div class="crm-input-group"><label class="crm-label">Status</label>
+            <select class="crm-select" id="leadStatus">
+              <option>New</option><option>Contacted</option><option>Interested</option>
+              <option>Meeting Set</option><option>Closed Won</option><option>Lost</option>
+            </select>
+          </div>
+        </div>
+        <div class="crm-grid">
+          <div class="crm-input-group"><label class="crm-label">Interested In</label><input type="text" class="crm-input" id="leadInterest" placeholder="3BHK Jagatpura / Land Phulera"></div>
+          <div class="crm-input-group"><label class="crm-label">Next Follow-Up</label><input type="date" class="crm-input" id="leadFollowup"></div>
+        </div>
+        <div class="crm-input-group" style="margin-bottom:12px">
+          <label class="crm-label">Notes</label>
+          <textarea class="crm-textarea" id="leadNotes" placeholder="Key details, preferences, objections..."></textarea>
+        </div>
+        <button class="crm-submit" onclick="saveLead()">💾 Save Lead</button>
+      </div>
+
+      <div class="crm-table reveal" id="crmTable">
+        <div class="crm-row header">
+          <div>ID</div><div>Name / Persona</div><div>Contact</div><div>Budget</div><div>Status</div><div>Actions</div>
+        </div>
+        <div id="crmRows"><div class="crm-empty">No leads yet. Click "Add New Lead" to start tracking.</div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- CAMPAIGN -->
+<div id="tab-campaign" class="tab-content">
+  <section class="section">
+    <div class="section-header reveal">
+      <div class="section-label">90-Day Blueprint</div>
+      <h2 class="section-title">Campaign Calendar</h2>
+      <p class="section-subtitle">Week-by-week plan to acquire, nurture, and convert leads across all personas.</p>
+    </div>
+
+    <div class="campaign-container">
+      <div class="campaign-timeline reveal">
+        
+        <div class="campaign-item">
+          <div class="campaign-header"><div class="campaign-title">Week 1-2: Foundation & List Building</div><div class="campaign-date">Days 1-14</div></div>
+          <div class="campaign-desc">Set up systems, join groups, build initial contact list of 100+ leads.</div>
+          <div class="campaign-tasks">
+            <div class="campaign-task" onclick="toggleTask(this)"><div class="task-checkbox"></div><div class="task-text">Join 10 LinkedIn groups (persona-specific)</div></div>
+            <div class="campaign-task" onclick="toggleTask(this)"><div class="task-checkbox"></div><div class="task-text">Join 8 WhatsApp communities</div></div>
+            <div class="campaign-task" onclick="toggleTask(this)"><div class="task-checkbox"></div><div class="task-text">Join 7 Facebook groups</div></div>
+            <div class="campaign-task" onclick="toggleTask(this)"><div class="task-checkbox"></div><div class="task-text">Connect with 20 CAs for referrals</div></div>
+            <div class="campaign-task" onclick="toggleTask(this)"><div class="task-checkbox"></div><div class="task-text">Connect with 10 property lawyers</div></div>
+            <div class="campaign-task" onclick="toggleTask(this)"><div class="task-checkbox"></div><div class="task-text">Set up CRM tracker</div></div>
+            <div class="campaign-task" onclick="toggleTask(this)"><div class="task-checkbox"></div><div class="task-text">Prepare all outreach templates</div></div>
+          </div>
+        </div>
+
+        <div class="campaign-item">
+          <div class="campaign-header"><div class="campaign-title">Week 3-4: First Outreach Wave</div><div class="campaign-date">Days 15-28</div></div>
+          <div class="campaign-desc">Begin cold outreach to 100 leads across all personas. Track responses.</div>
+          <div class="campaign-tasks">
+            <div class="campaign-task" onclick="toggleTask(this)"><div class="task-checkbox"></div><div class="task-text">Send 30 WhatsApp messages (Yield Hunters)</div></div>
+            <div class="campaign-task" onclick="toggleTask(this)"><div class="task-checkbox"></div><div class="task-text">Send 20 LinkedIn requests (Legacy Builders)</div></div>
+            <div class="campaign-task" onclick="toggleTask(this)"><div class="task-checkbox"></div><div class="task-text">Post 5 educational Facebook posts</div></div>
+            <div class="campaign-task" onclick="toggleTask(this)"><div class="task-checkbox"></div><div class="task-text">Make 25 cold calls (Aspiring Middle Class)</div></div>
+            <div class="campaign-task" onclick="toggleTask(this)"><div class="task-checkbox"></div><div class="task-text">Send 15 personalized emails (NRIs)</div></div>
+            <div class="campaign-task" onclick="toggleTask(this)"><div class="task-checkbox"></div><div class="task-text">Attend 2 networking events</div></div>
+          </div>
+        </div>
+
+        <div class="campaign-item">
+          <div class="campaign-header"><div class="campaign-title">Week 5-6: Nurture & Follow-Up</div><div class="campaign-date">Days 29-42</div></div>
+          <div class="campaign-desc">Follow up with all initial contacts. Share value. Book meetings.</div>
+          <div class="campaign-tasks">
+            <div class="campaign-task" onclick="toggleTask(this)"><div class="task-checkbox"></div><div class="task-text">Day-3 follow-up to all initial contacts</div></div>
+            <div class="campaign-task" onclick="toggleTask(this)"><div class="task-checkbox"></div><div class="task-text">Share Q4 market report with engaged leads</div></div>
+            <div class="campaign-task" onclick="toggleTask(this)"><div class="task-checkbox"></div><div class="task-text">Book 10 meetings (virtual or in-person)</div></div>
+            <div class="campaign-task" onclick="toggleTask(this)"><div class="task-checkbox"></div><div class="task-text">Host first webinar: "Jaipur Investment 2026"</div></div>
+            <div class="campaign-task" onclick="toggleTask(this)"><div class="task-checkbox"></div><div class="task-text">Request referrals from 5 existing clients</div></div>
+          </div>
+        </div>
+
+        <div class="campaign-item">
+          <div class="campaign-header"><div class="campaign-title">Week 7-9: Conversion Push</div><div class="campaign-date">Days 43-63</div></div>
+          <div class="campaign-desc">Convert interested leads to closed deals. Site visits, negotiations.</div>
+          <div class="campaign-tasks">
+            <div class="campaign-task" onclick="toggleTask(this)"><div class="task-checkbox"></div><div class="task-text">Conduct 15 site visits with qualified leads</div></div>
+            <div class="campaign-task" onclick="toggleTask(this)"><div class="task-checkbox"></div><div class="task-text">Send customized property reports to hot leads</div></div>
+            <div class="campaign-task" onclick="toggleTask(this)"><div class="task-checkbox"></div><div class="task-text">Close first 3 deals (target: ₹1.5Cr+ total)</div></div>
+            <div class="campaign-task" onclick="toggleTask(this)"><div class="task-checkbox"></div><div class="task-text">Collect 3 video testimonials</div></div>
+            <div class="campaign-task" onclick="toggleTask(this)"><div class="task-checkbox"></div><div class="task-text">Host "Sunset Property Preview" event</div></div>
+          </div>
+        </div>
+
+        <div class="campaign-item">
+          <div class="campaign-header"><div class="campaign-title">Week 10-12: Scale & Systematize</div><div class="campaign-date">Days 64-90</div></div>
+          <div class="campaign-desc">Double down on what works. Build referral engine.</div>
+          <div class="campaign-tasks">
+            <div class="campaign-task" onclick="toggleTask(this)"><div class="task-checkbox"></div><div class="task-text">Analyze conversion rates by persona</div></div>
+            <div class="campaign-task" onclick="toggleTask(this)"><div class="task-checkbox"></div><div class="task-text">Activate referral program (₹10K/referral)</div></div>
+            <div class="campaign-task" onclick="toggleTask(this)"><div class="task-checkbox"></div><div class="task-text">Launch second outreach wave (200 leads)</div></div>
+            <div class="campaign-task" onclick="toggleTask(this)"><div class="task-checkbox"></div><div class="task-text">Close 5 more deals (target: ₹5Cr+ total)</div></div>
+            <div class="campaign-task" onclick="toggleTask(this)"><div class="task-checkbox"></div><div class="task-text">Plan Q1 next year campaign</div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FUNNEL -->
+<div id="tab-funnel" class="tab-content">
+  <section class="section">
+    <div class="section-header reveal">
+      <div class="section-label">Predict & Plan</div>
+      <h2 class="section-title">Conversion Funnel Calculator</h2>
+      <p class="section-subtitle">Enter your outreach numbers — see projected leads, meetings, and closed deals.</p>
+    </div>
+
+    <div class="funnel-container">
+      <div class="funnel-calculator reveal">
+        <h3>📊 Input Your Outreach Numbers</h3>
+        <div class="funnel-inputs">
+          <div class="crm-input-group"><label class="crm-label">Total Outreach</label><input type="number" class="crm-input" id="funnelOutreach" value="100" oninput="calculateFunnel()"></div>
+          <div class="crm-input-group"><label class="crm-label">Response Rate (%)</label><input type="number" class="crm-input" id="funnelResponse" value="25" oninput="calculateFunnel()"></div>
+          <div class="crm-input-group"><label class="crm-label">Meeting Conversion (%)</label><input type="number" class="crm-input" id="funnelMeeting" value="40" oninput="calculateFunnel()"></div>
+          <div class="crm-input-group"><label class="crm-label">Deal Closure (%)</label><input type="number" class="crm-input" id="funnelClosure" value="20" oninput="calculateFunnel()"></div>
+          <div class="crm-input-group"><label class="crm-label">Avg Deal Value (₹)</label><input type="number" class="crm-input" id="funnelDealValue" value="7500000" oninput="calculateFunnel()"></div>
+          <div class="crm-input-group"><label class="crm-label">Advisory Fee (%)</label><input type="number" class="crm-input" id="funnelFee" value="1.5" step="0.1" oninput="calculateFunnel()"></div>
+        </div>
+        <div class="funnel-visual" id="funnelVisual"></div>
+        <div class="funnel-results" id="funnelResults"></div>
+      </div>
+
+      <div style="max-width:1000px;margin:30px auto;padding:22px;background:rgba(212,175,55,0.03);border:1px solid rgba(212,175,55,0.2);border-radius:12px" class="reveal">
+        <h3 style="color:#d4af37;font-size:16px;font-weight:300;letter-spacing:2px;margin-bottom:12px">💡 Industry Benchmarks</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">
+          <div style="padding:12px;background:rgba(0,0,0,0.3);border-radius:8px"><div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#d4af37;margin-bottom:6px">WhatsApp Response</div><div style="font-size:22px;font-weight:300;color:#fff">25-35%</div><div style="font-size:10px;opacity:0.7;margin-top:4px">Warm leads</div></div>
+          <div style="padding:12px;background:rgba(0,0,0,0.3);border-radius:8px"><div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#d4af37;margin-bottom:6px">Email Response</div><div style="font-size:22px;font-weight:300;color:#fff">5-10%</div><div style="font-size:10px;opacity:0.7;margin-top:4px">Cold outreach</div></div>
+          <div style="padding:12px;background:rgba(0,0,0,0.3);border-radius:8px"><div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#d4af37;margin-bottom:6px">Meeting to Deal</div><div style="font-size:22px;font-weight:300;color:#fff">15-25%</div><div style="font-size:10px;opacity:0.7;margin-top:4px">Qualified leads</div></div>
+          <div style="padding:12px;background:rgba(0,0,0,0.3);border-radius:8px"><div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#d4af37;margin-bottom:6px">Referral Conversion</div><div style="font-size:22px;font-weight:300;color:#fff">40-60%</div><div style="font-size:10px;opacity:0.7;margin-top:4px">Highest quality</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="footer-brand">Serenity • Contact Acquisition System</div>
+  <p class="footer-tagline">"Find. Connect. Convert. — The complete lead-to-deal system."</p>
+  <div class="footer-social">
+    <a href="https://wa.me/919876543210" class="social-btn" target="_blank">💬</a>
+    <a href="https://t.me/serenityadvisors" class="social-btn" target="_blank">✈️</a>
+    <a href="tel:+919876543210" class="social-btn">📞</a>
+    <a href="mailto:advisors@serenity.legacy" class="social-btn">✉️</a>
+  </div>
+  <p style="margin-top:10px;font-size:12px;color:#f4e5b0">📞 +91 98765 43210 | ✉️ advisors@serenity.legacy</p>
+  <p style="margin-top:6px;font-size:11px;opacity:0.7">📍 C-Scheme, Jaipur, Rajasthan 302001</p>
+  <p style="margin-top:18px;font-size:10px;letter-spacing:2px;opacity:0.4;text-transform:uppercase">© 2026 Serenity PropTech Advisors • Persona-Driven Acquisition</p>
+</footer>
+
+<script>
+let leads = JSON.parse(localStorage.getItem('serenityLeads') || '[]');
+
+function showToast(title, message, type='info', duration=4000){
+  const container = document.getElementById('toastContainer');
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  const icons = {success:'✅', info:'ℹ️', warning:'⚠️'};
+  toast.innerHTML = `<div class="toast-icon">${icons[type] || 'ℹ️'}</div><div class="toast-content"><div class="toast-title">${title}</div><div class="toast-message">${message}</div></div><button class="toast-close" onclick="this.parentElement.remove()">×</button>`;
+  container.appendChild(toast);
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateX(400px)';
+    toast.style.transition = 'all 0.4s';
+    setTimeout(() => toast.remove(), 400);
+  }, duration);
+}
+
+document.querySelectorAll('.nav-tab').forEach(tab => {
+  tab.addEventListener('click', function(){
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    this.classList.add('active');
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    document.getElementById('tab-' + this.dataset.tab).classList.add('active');
+    window.scrollTo({top: 150, behavior: 'smooth'});
+  });
+});
+
+function switchTemplate(type){
+  document.querySelectorAll('.template-tab').forEach(t => t.classList.remove('active'));
+  event.target.classList.add('active');
+  document.querySelectorAll('.template-content').forEach(c => c.classList.remove('active'));
+  document.getElementById('template-' + type).classList.add('active');
+}
+
+function copyTemplate(id){
+  const text = document.getElementById(id).textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    showToast('📋 Copied!', 'Template copied to clipboard', 'success');
+  }).catch(() => {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    document.body.appendChild(textarea);
+    textarea.select();
+    document.execCommand('copy');
+    document.body.removeChild(textarea);
+    showToast('📋 Copied!', 'Template copied to clipboard', 'success');
+  });
+}
+
+function sendWhatsApp(id){
+  const text = document.getElementById(id).textContent;
+  window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+  showToast('💬 WhatsApp Opening', 'Select contact to send', 'info');
+}
+
+function sendEmail(id){
+  const text = document.getElementById(id).textContent;
+  const lines = text.split('\n');
+  const subject = lines[0].replace('Subject:', '').trim();
+  const body = lines.slice(1).join('\n').trim();
+  window.open(`mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`, '_blank');
+  showToast('✉️ Email Client Opening', 'Add recipient and send', 'info');
+}
+
+function toggleCRMForm(){
+  const form = document.getElementById('crmForm');
+  form.classList.toggle('active');
+  if(form.classList.contains('active')){
+    document.getElementById('leadId').value = 'LEAD-' + String(leads.length + 1).padStart(3, '0');
+  }
+}
+
+function saveLead(){
+  const name = document.getElementById('leadName').value.trim();
+  const phone = document.getElementById('leadPhone').value.trim();
+  if(!name || !phone){
+    showToast('⚠️ Missing Info', 'Please fill Name and Phone', 'warning');
+    return;
+  }
+  const lead = {
+    id: document.getElementById('leadId').value,
+    name, phone,
+    email: document.getElementById('leadEmail').value,
+    persona: document.getElementById('leadPersona').value,
+    source: document.getElementById('leadSource').value,
+    budget: document.getElementById('leadBudget').value,
+    status: document.getElementById('leadStatus').value,
+    interest: document.getElementById('leadInterest').value,
+    followup: document.getElementById('leadFollowup').value,
+    notes: document.getElementById('leadNotes').value,
+    createdAt: new Date().toISOString()
+  };
+  leads.unshift(lead);
+  localStorage.setItem('serenityLeads', JSON.stringify(leads));
+  ['leadName','leadPhone','leadEmail','leadInterest','leadFollowup','leadNotes'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('crmForm').classList.remove('active');
+  renderCRM();
+  showToast('✅ Lead Saved', `${name} added to tracker`, 'success');
+}
+
+function renderCRM(){
+  const rows = document.getElementById('crmRows');
+  document.getElementById('crmTotal').textContent = leads.length;
+  document.getElementById('crmNew').textContent = leads.filter(l => l.status === 'New').length;
+  document.getElementById('crmContacted').textContent = leads.filter(l => l.status === 'Contacted').length;
+  document.getElementById('crmInterested').textContent = leads.filter(l => l.status === 'Interested').length;
+  document.getElementById('crmMeeting').textContent = leads.filter(l => l.status === 'Meeting Set').length;
+  document.getElementById('crmClosed').textContent = leads.filter(l => l.status === 'Closed Won').length;
+  
+  if(leads.length === 0){
+    rows.innerHTML = '<div class="crm-empty">No leads yet. Click "Add New Lead" to start tracking.</div>';
+    return;
+  }
+  
+  rows.innerHTML = leads.map(l => {
+    const statusClass = {'New':'status-new','Contacted':'status-contacted','Interested':'status-interested','Meeting Set':'status-meeting','Closed Won':'status-closed','Lost':'status-lost'}[l.status] || 'status-new';
+    return `<div class="crm-row">
+      <div class="crm-id">${l.id}</div>
+      <div><strong>${l.name}</strong><br><small style="opacity:0.7">${l.persona}</small></div>
+      <div style="font-size:10px">${l.phone}<br><small style="opacity:0.7">${l.email || ''}</small></div>
+      <div style="font-size:10px">${l.budget}<br><small style="opacity:0.7">${l.source}</small></div>
+      <div><span class="crm-status ${statusClass}">${l.status}</span></div>
+      <div>
+        <button class="action-btn small" onclick="viewLead('${l.id}')">👁️</button>
+        <button class="action-btn small" onclick="whatsappLead('${l.phone}','${l.name}')">💬</button>
+        <button class="action-btn small" onclick="deleteLead('${l.id}')">🗑️</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function viewLead(id){
+  const lead = leads.find(l => l.id === id);
+  if(!lead) return;
+  alert(`LEAD DETAILS
+═══════════════════════════
+ID: ${lead.id}
+Name: ${lead.name}
+Phone: ${lead.phone}
+Email: ${lead.email || 'N/A'}
+Persona: ${lead.persona}
+Source: ${lead.source}
+Budget: ${lead.budget}
+Status: ${lead.status}
+Interest: ${lead.interest || 'N/A'}
+Follow-Up: ${lead.followup || 'Not set'}
+Notes: ${lead.notes || 'None'}
+Created: ${new Date(lead.createdAt).toLocaleString('en-IN')}`);
+}
+
+function whatsappLead(phone, name){
+  const cleanPhone = phone.replace(/\D/g, '');
+  const finalPhone = cleanPhone.startsWith('91') ? cleanPhone : '91' + cleanPhone;
+  const message = encodeURIComponent(`Hi ${name}, this is [Your Name] from Serenity PropTech. Following up on our recent conversation.`);
+  window.open(`https://wa.me/${finalPhone}?text=${message}`, '_blank');
+}
+
+function deleteLead(id){
+  if(!confirm('Delete this lead?')) return;
+  leads = leads.filter(l => l.id !== id);
+  localStorage.setItem('serenityLeads', JSON.stringify(leads));
+  renderCRM();
+  showToast('🗑️ Deleted', 'Lead removed', 'info');
+}
+
+function exportCRM(){
+  if(leads.length === 0){ showToast('⚠️ Empty', 'No leads to export', 'warning'); return; }
+  const data = JSON.stringify(leads, null, 2);
+  const blob = new Blob([data], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `serenity-leads-${Date.now()}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('📥 Exported', `${leads.length} leads exported`, 'success');
+}
+
+function importCRM(){
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = '.json';
+  input.onchange = (e) => {
+    const file = e.target.files[0];
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      try {
+        const data = JSON.parse(event.target.result);
+        if(Array.isArray(data)){
+          leads = [...data, ...leads];
+          localStorage.setItem('serenityLeads', JSON.stringify(leads));
+          renderCRM();
+          showToast('📤 Imported', `${data.length} leads imported`, 'success');
+        }
+      } catch(err){ showToast('❌ Error', 'Invalid file format', 'warning'); }
+    };
+    reader.readAsText(file);
+  };
+  input.click();
+}
+
+function clearCRM(){
+  if(!confirm('Clear ALL leads? This cannot be undone.')) return;
+  leads = [];
+  localStorage.setItem('serenityLeads', JSON.stringify(leads));
+  renderCRM();
+  showToast('🗑️ Cleared', 'All leads removed', 'info');
+}
+
+function toggleTask(el){ el.classList.toggle('done'); }
+
+function calculateFunnel(){
+  const outreach = parseFloat(document.getElementById('funnelOutreach').value) || 0;
+  const responseRate = parseFloat(document.getElementById('funnelResponse').value) || 0;
+  const meetingRate = parseFloat(document.getElementById('funnelMeeting').value) || 0;
+  const closureRate = parseFloat(document.getElementById('funnelClosure').value) || 0;
+  const dealValue = parseFloat(document.getElementById('funnelDealValue').value) || 0;
+  const feePercent = parseFloat(document.getElementById('funnelFee').value) || 0;
+  
+  const responses = Math.round(outreach * (responseRate / 100));
+  const meetings = Math.round(responses * (meetingRate / 100));
+  const deals = Math.round(meetings * (closureRate / 100));
+  const revenue = deals * dealValue;
+  const fees = revenue * (feePercent / 100);
+  
+  const visual = document.getElementById('funnelVisual');
+  const stages = [
+    {label: 'Outreach', value: outreach, color: 'rgba(79,172,254,0.3)', width: 100},
+    {label: 'Responses', value: responses, color: 'rgba(212,175,55,0.3)', width: (responses/Math.max(outreach,1))*100},
+    {label: 'Meetings', value: meetings, color: 'rgba(255,193,7,0.3)', width: (meetings/Math.max(outreach,1))*100},
+    {label: 'Closed Deals', value: deals, color: 'rgba(40,167,69,0.3)', width: (deals/Math.max(outreach,1))*100}
+  ];
+  
+  visual.innerHTML = stages.map((s, i) => `
+    <div class="funnel-stage" style="background:${s.color};width:${Math.max(s.width, 20)}%;border:1px solid rgba(212,175,55,0.3)">
+      <div class="funnel-stage-label">${s.label}</div>
+      <div class="funnel-stage-value">${s.value.toLocaleString('en-IN')}</div>
+      ${i > 0 ? `<div class="funnel-stage-conversion">${stages[i-1].value > 0 ? Math.round((s.value/stages[i-1].value)*100) : 0}% conversion</div>` : ''}
+    </div>
+    ${i < stages.length - 1 ? '<div class="funnel-arrow">↓</div>' : ''}
+  `).join('');
+  
+  const results = document.getElementById('funnelResults');
+  results.innerHTML = `
+    <div class="funnel-result"><div class="funnel-result-value">${deals}</div><div class="funnel-result-label">Projected Deals</div></div>
+    <div class="funnel-result"><div class="funnel-result-value">${formatCurrency(revenue)}</div><div class="funnel-result-label">Total Deal Value</div></div>
+    <div class="funnel-result"><div class="funnel-result-value">${formatCurrency(fees)}</div><div class="funnel-result-label">Advisory Fees</div></div>
+    <div class="funnel-result"><div class="funnel-result-value">${outreach > 0 ? (deals/outreach*100).toFixed(2) : 0}%</div><div class="funnel-result-label">Overall Conversion</div></div>
+  `;
+}
+
+function formatCurrency(num){
+  if(num >= 10000000) return '₹' + (num/10000000).toFixed(2) + ' Cr';
+  if(num >= 100000) return '₹' + (num/100000).toFixed(2) + ' Lakh';
+  if(num >= 1000) return '₹' + (num/1000).toFixed(1) + 'K';
+  return '₹' + Math.round(num);
+}
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, {threshold: 0.1});
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+window.addEventListener('load', () => {
+  renderCRM();
+  calculateFunnel();
+  console.log('👥 Serenity Contact Acquisition System Loaded');
+  console.log('📊 ' + leads.length + ' leads in CRM');
+  setTimeout(() => {
+    showToast('👥 Welcome', 'Contact Acquisition System ready. Start building your pipeline!', 'success', 5000);
+  }, 1000);
+});
+</script>
+
+</body>
+</html>
